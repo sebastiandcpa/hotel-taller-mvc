@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] · Hotel y taller</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <header class="bar">
+        <div class="shell bar-inner">
+            <a class="brand" asp-controller="Inicio" asp-action="Index">Hotel y taller</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="account">
+                    <span>@User.Identity.Name</span>
+                    <form asp-controller="Cuenta" asp-action="Salir" method="post">
+                        <button type="submit" class="quiet">Cerrar sesión</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </header>
+    <main class="shell main">
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

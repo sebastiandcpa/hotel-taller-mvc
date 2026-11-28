@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Menú principal";
+}
+<h1>Menú principal</h1>
+@if (User.IsInRole("Recepcion"))
+{
+    <section class="panel menu-card">
+        <h2>Reservas de hotel</h2>
+        <p>Busca al cliente, consulta habitaciones y registra la estadía.</p>
+        <a class="button primary" asp-controller="Reserva" asp-action="Nueva">Generar reserva</a>
+    </section>
+}
+@if (User.IsInRole("Operario"))
+{
+    <section class="panel menu-card">
+        <h2>Materiales para taller</h2>
+        <p>Consulta el catálogo y registra los materiales necesarios para elaborar un mueble.</p>
+        <a class="button primary" asp-controller="Requerimiento" asp-action="Nuevo">Generar requerimiento</a>
+    </section>
+}

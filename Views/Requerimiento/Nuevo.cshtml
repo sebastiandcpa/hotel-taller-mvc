@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Generar requerimiento";
+    var codigo = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+<a class="back" asp-controller="Inicio" asp-action="Index">← Menú principal</a>
+<h1>Generar requerimiento de materiales</h1>
+<div id="requerimiento" data-operario="@codigo">
+    @Html.AntiForgeryToken()
+    <div id="feedback" class="notice" role="status" tabindex="-1" hidden></div>
+    <div id="requerimiento-borrador">
+        <section class="panel">
+            <div class="section-title">
+                <div class="stack">
+                    <label for="operario">Código de operario</label>
+                    <input id="operario" value="@codigo" readonly>
+                </div>
+                <button id="consultar-materiales" type="button" class="secondary">Consultar materiales</button>
+            </div>
+            <div id="catalogo" class="table-wrap" hidden>
+                <table aria-label="Catálogo de materiales">
+                    <thead><tr><th>Código</th><th>Material</th><th>Marca</th><th>Cantidad</th><th>Acción</th></tr></thead>
+                    <tbody id="materiales"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Materiales seleccionados</h2>
+            <div class="table-wrap">
+                <table aria-label="Detalle del requerimiento">
+                    <thead><tr><th>Cód. operario</th><th>Cód. material</th><th>Material</th><th>Marca</th><th>Cantidad</th><th>Acción</th></tr></thead>
+                    <tbody id="requerimiento-detalle"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="actions">
+        <button id="generar" type="button" class="primary" disabled>Generar requerimiento</button>
+        <button id="limpiar" type="button" class="secondary" disabled>Limpiar</button>
+        <a class="button secondary" asp-controller="Inicio" asp-action="Index">Salir</a>
+    </div>
+</div>
+@section Scripts {
+    <script type="module" src="~/js/requerimiento.js" asp-append-version="true"></script>
+}

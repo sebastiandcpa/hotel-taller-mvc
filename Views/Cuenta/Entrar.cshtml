@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Iniciar sesión"; }
+<div class="login">
+    <h1>Iniciar sesión</h1>
+    <form class="panel stack" asp-action="Entrar" method="post">
+        <div asp-validation-summary="All" class="validation"></div>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" autocomplete="username" required autofocus>
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Ingresar</button>
+    </form>
+    <p class="muted">Cuentas de demostración: <strong>recepcion</strong> y <strong>operario</strong>.</p>
+</div>

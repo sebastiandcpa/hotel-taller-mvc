@@ -1,0 +1,92 @@
+@model decimal
+@{
+    ViewData["Title"] = "Generar reserva";
+}
+<a class="back" asp-controller="Inicio" asp-action="Index">← Menú principal</a>
+<h1>Generar reserva de habitación</h1>
+<div id="reservation" data-igv="@Model.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+    @Html.AntiForgeryToken()
+    <div id="feedback" class="notice" role="status" tabindex="-1" hidden></div>
+    <div id="reserva-borrador">
+        <div class="two-column">
+            <section class="panel">
+                <h2>Datos del cliente</h2>
+                <form id="buscar-cliente" class="stack">
+                    <label for="cliente-q">Código, nombres o apellidos</label>
+                    <div class="fields">
+                        <input id="cliente-q" maxlength="160" required>
+                        <button type="submit" class="secondary">Buscar cliente</button>
+                    </div>
+                </form>
+                <div id="clientes-encontrados" class="results" hidden></div>
+                <p id="cliente-elegido" class="selection muted">Sin cliente seleccionado</p>
+                <details id="nuevo-cliente">
+                    <summary>Agregar cliente</summary>
+                    <form id="registrar-cliente" class="stack">
+                        <label for="nombres">Nombres</label>
+                        <input id="nombres" maxlength="80" required>
+                        <label for="apellidos">Apellidos</label>
+                        <input id="apellidos" maxlength="80" required>
+                        <button type="submit" class="secondary">Registrar cliente</button>
+                    </form>
+                </details>
+            </section>
+            <section class="panel">
+                <h2>Datos de la reserva</h2>
+                <div class="fields">
+                    <div class="stack">
+                        <label for="llegada">Fecha de llegada</label>
+                        <input id="llegada" type="date" required>
+                    </div>
+                    <div class="stack">
+                        <label for="salida">Fecha de salida</label>
+                        <input id="salida" type="date" required>
+                    </div>
+                </div>
+                <p class="selection"><strong>Noches</strong> <output id="dias" aria-live="polite">—</output></p>
+            </section>
+        </div>
+        <section class="panel">
+            <div class="section-title">
+                <h2>Habitaciones</h2>
+                <button type="button" class="secondary" id="buscar-habitacion">Buscar habitación</button>
+            </div>
+            <p id="room-hint" class="muted">Consulta la disponibilidad para las fechas elegidas.</p>
+            <div id="room-results" class="table-wrap" hidden>
+                <table aria-label="Disponibilidad de habitaciones">
+                    <thead><tr><th>Número</th><th>Tipo</th><th>Tarifa por noche</th><th>Estado</th><th>Acción</th></tr></thead>
+                    <tbody id="room-list"></tbody>
+                </table>
+            </div>
+            <form id="agregar-habitacion" class="room-picker" hidden>
+                <p id="habitacion-elegida" class="selection"></p>
+                <label for="huesped">Nombre del huésped</label>
+                <div class="fields">
+                    <input id="huesped" maxlength="120" required>
+                    <button type="submit" class="secondary">Agregar habitación</button>
+                </div>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>Detalle de la reserva</h2>
+            <div class="table-wrap">
+                <table aria-label="Habitaciones seleccionadas">
+                    <thead><tr><th>Número</th><th>Tipo</th><th>Huésped</th><th>Tarifa por noche</th><th>Noches</th><th>Importe</th><th>Acción</th></tr></thead>
+                    <tbody id="reserva-detalle"></tbody>
+                </table>
+            </div>
+            <dl class="totals">
+                <div><dt>Subtotal</dt><dd id="subtotal">S/ 0.00</dd></div>
+                <div><dt>IGV (@((Model * 100).ToString("0.##")) %)</dt><dd id="igv">S/ 0.00</dd></div>
+                <div class="total"><dt>Monto total</dt><dd id="total">S/ 0.00</dd></div>
+            </dl>
+        </section>
+    </div>
+    <div class="actions">
+        <button id="grabar-reserva" type="button" class="primary" disabled>Grabar reserva</button>
+        <a class="button secondary" asp-controller="Inicio" asp-action="Index">Salir</a>
+    </div>
+</div>
+@section Scripts {
+    <script type="module" src="~/js/reserva.js" asp-append-version="true"></script>
+}
